@@ -20,23 +20,32 @@ function createGrid(size) {
             sqr.classList.add("grid", "square", `square-${row}x${column}`)
             sqr.style.height = `${sqrSize}px`
             sqr.style.width = `${sqrSize}px`
-            sqr.style.opacity = 1
-
-            // gridContainer.style.backgroundColor = "black"
 
             gridContainer.appendChild(sqr)
 
             sqr.addEventListener("mouseover", handleColoring)
-
-            function handleColoring(e) {
-                const sqr = e.target
-                const r = Math.floor(Math.random() * 256)
-                const g = Math.floor(Math.random() * 256)
-                const b = Math.floor(Math.random() * 256)
-                sqr.style.backgroundColor = `rgb(${r}, ${g}, ${b})`
-                sqr.style.opacity -= 0.1
-            }
         }
     }
+}
+
+function handleColoring(e) {
+    const sqr = e.target
+
+    const hue = Math.floor(Math.random() * 360)
+    const saturation = Math.floor(Math.random()*100);
+    let lightness = sqr.dataset.lightness;
+    
+    if (lightness === undefined) {
+        lightness = 50
+    } else {
+        lightness = Number(lightness)
+    }
+
+    sqr.style.backgroundColor = `hsl(${hue}, ${saturation}%, ${lightness}%)`
+    lightness -= 5
+    if (lightness < 0) {
+        lightness = 0
+    }
+    sqr.dataset.lightness = lightness
 }
 
